@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/mark.svg" />
+    <link href="/style.css" rel="stylesheet" />
+    <title>GPT × Gemini 协作群 · 网页版</title>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="s-search" viewBox="0 0 24 24">
+          <circle cx="10.4" cy="10.4" r="6.8" />
+          <path d="m15.6 15.6 5 5" />
+        </symbol>
+        <symbol id="s-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="s-more" viewBox="0 0 24 24">
+          <path d="M4 7h7m4 0h5M4 17h3m4 0h9" />
+          <circle cx="13" cy="7" r="2.4" />
+          <circle cx="9" cy="17" r="2.4" />
+        </symbol>
+        <symbol id="s-chat" viewBox="0 0 24 24">
+          <path
+            d="M4 18a8.4 8.4 0 0 1-1.5-5.1C2.5 7 6.4 3.7 12 3.7s9.5 3.5 9.5 8.3c0 4.9-3.9 8.4-9.5 8.4-1.6 0-3.3-.3-4.6-1l-4.3 1.2zM8 10h8M8 14h5"
+          />
+        </symbol>
+        <symbol id="s-file" viewBox="0 0 24 24">
+          <path
+            d="M13 2.7H6.4A1.6 1.6 0 0 0 5 4.3v15.4c0 1 .7 1.6 1.6 1.6h11c.9 0 1.5-.7 1.5-1.6V9L13 2.7Zm0 .8V9h5m-9 4.2h6M9 17h4"
+          />
+        </symbol>
+        <symbol id="s-folder" viewBox="0 0 24 24">
+          <path
+            d="M2.5 8v10a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2V8.7a2 2 0 0 0-2-2H12l-2.5-2.6h-5a2 2 0 0 0-2 2V8Zm1 2h17"
+          />
+        </symbol>
+        <symbol id="s-user" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="3.8" />
+          <path d="M4.7 20C5 13 19 13 19.3 20" />
+        </symbol>
+        <symbol id="s-copy" viewBox="0 0 24 24">
+          <rect width="13" height="13" x="8" y="8" rx="2.6" />
+          <path d="M15.2 5.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.5" />
+        </symbol>
+        <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+        <symbol id="s-reply" viewBox="0 0 24 24">
+          <path d="M9 5l-6 6 6 6v-4.3c6.5 0 10 1.5 12 6.3-.5-7.6-4.5-11-12-11V5Z" />
+        </symbol>
+        <symbol id="s-code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18" /></symbol>
+        <symbol id="s-clip" viewBox="0 0 24 24">
+          <path
+            d="m20 11-8.8 8.7a5.1 5.1 0 0 1-7.3-7.2l9.7-9.4a3.5 3.5 0 0 1 5 5l-9.2 9a1.8 1.8 0 0 1-2.6-2.5l8-7.9"
+          />
+        </symbol>
+        <symbol id="s-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></symbol>
+        <symbol id="s-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+        <symbol id="s-ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+        <symbol id="s-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+        <symbol id="s-at" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3.9" />
+          <path d="M16 8v6c0 5.5 7.5 1 5.1-5A9.5 9.5 0 1 0 17 20" />
+        </symbol>
+        <symbol id="s-shield" viewBox="0 0 24 24">
+          <path d="M12 2l8.2 3v6.6c0 4.6-3.9 7.8-8.2 10.4-4.3-2.6-8.2-5.8-8.2-10.4V5zM8 12l3 3 5-6" />
+        </symbol>
+        <symbol id="s-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" />
+        </symbol>
+        <symbol id="s-gpt" viewBox="0 0 24 24">
+          <path d="M4.5 6.2 10.8 12l-6.3 5.8m8.6-.1h6.4" stroke-width="2.25" />
+        </symbol>
+        <symbol id="s-gem" viewBox="0 0 32 32">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M16 1C17.1 9.6 22.4 14.9 31 16c-8.6 1.1-13.9 6.4-15 15C14.9 22.4 9.6 17.1 1 16 9.6 14.9 14.9 9.6 16 1Z"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="workspace">
+      <aside id="rail" aria-label="协作会话"></aside>
+      <main id="root" hidden>
+        <header>
+          <div class="top">
+            <img src="/mark.svg" width="36" height="36" alt="" />
+            <div class="identity">
+              <h1>GPT × Gemini <span>协作群</span></h1>
+              <div class="presence">
+                <i id="dot"></i><span id="status">正在连接</span><span class="dim">·</span
+                ><span id="working">3 位成员</span>
+              </div>
+            </div>
+            <button id="searchBtn" class="iconBtn" data-icon="search" aria-label="搜索消息和文件"></button
+            ><button id="settingsBtn" class="iconBtn" aria-label="成员与同步设置" data-icon="more"></button>
+          </div>
+          <button id="switcher" aria-label="切换会话">
+            <span id="topic"></span><span data-icon="down"></span>
+          </button>
+          <div id="finder" hidden>
+            <span data-icon="search"></span
+            ><input
+              id="query"
+              type="search"
+              maxlength="160"
+              placeholder="搜索成员、正文或文件"
+              autocomplete="off"
+            /><button id="clear">关闭</button>
+          </div>
+          <nav aria-label="群聊视图">
+            <button data-tab="chat" aria-pressed="true">消息</button
+            ><button data-tab="mention" aria-pressed="false">@ 我</button
+            ><button data-tab="files" aria-pressed="false">文件 <small id="count"></small></button
+            ><span></span
+            ><button id="filter" aria-label="按发言人筛选">
+              <span id="filterName">全部成员</span><span data-icon="down"></span>
+            </button>
+          </nav>
+        </header>
+        <div class="body">
+          <div id="feed" role="log" aria-label="群消息" tabindex="0" aria-live="off"></div>
+          <button id="latest" hidden>回到最新</button>
+        </div>
+        <div id="composer">
+          <div id="readonly" hidden></div>
+          <div id="composeBox">
+            <div id="alertLine" hidden></div>
+            <div id="reference" hidden></div>
+            <div id="uploads" hidden></div>
+            <div class="inputBox">
+              <div id="picker" hidden></div>
+              <textarea
+                id="draft"
+                rows="2"
+                placeholder="输入消息，用 @ 选择收信人"
+                aria-label="群消息"
+                maxlength="5500"
+              ></textarea>
+              <div id="actions">
+                <button class="recipient codex" data-to="codex">@GPT</button
+                ><button class="recipient antigravity" data-to="antigravity">@Gemini</button>
+                <button id="add" class="iconBtn" data-icon="clip" aria-label="添加文件"></button
+                ><input id="file" type="file" multiple hidden /><span class="flex"></span
+                ><button id="send" aria-label="发送消息" title="发送（Ctrl + Enter）">
+                  <span data-icon="up"></span>
+                </button>
+              </div>
+            </div>
+            <div id="dest">
+              <span id="toInfo">选择成员后发送</span
+              ><label id="bellBox" hidden><input id="bell" type="checkbox" />提醒 GPT 一次</label>
+            </div>
+          </div>
+        </div>
+      </main>
+      <aside id="context" aria-label="群成员与近期文件"></aside>
+    </div>
+    <div id="gate">
+      <img src="/mark.svg" width="48" height="48" alt="" />
+      <h2>GPT × Gemini 协作群</h2>
+      <p id="gateText">正在连接本机群聊…</p>
+      <button id="retry" hidden>重试</button>
+    </div>
+    <dialog id="panel">
+      <div class="dialogHead">
+        <h2 id="dialogTitle"></h2>
+        <button data-icon="x" class="iconBtn" id="dismiss" aria-label="关闭"></button>
+      </div>
+      <div id="inner"></div>
+    </dialog>
+    <dialog id="confirmBox" aria-labelledby="confirmText">
+      <p id="confirmText"></p>
+      <div class="bar">
+        <button class="secondary" id="confirmCancel">取消</button>
+        <button class="primary" id="confirmOK">继续</button>
+      </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

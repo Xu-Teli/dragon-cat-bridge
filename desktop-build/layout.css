@@ -1,0 +1,28 @@
+/* Keep the frame and its column dividers full-height. Only the controls in
+   the overlapped column need additional space. */
+.workspace {
+  grid-template-rows: minmax(0, 1fr);
+}
+#composer {
+  padding-bottom: calc(var(--room-bottom, 0px) + max(6px, env(safe-area-inset-bottom)));
+  padding-left: max(var(--pad), var(--room-left, 0px));
+  padding-right: max(var(--pad), var(--room-right, 0px));
+}
+#rail,
+#context {
+  padding-bottom: max(26px, calc(var(--room-bottom, 0px) + 8px));
+}
+#dest {
+  flex-wrap: wrap;
+}
+#gate {
+  padding-bottom: calc(20px + var(--overlay-bottom, 0px));
+}
+#toast {
+  bottom: calc(16px + max(env(safe-area-inset-bottom), var(--overlay-bottom, 0px)));
+}
+dialog {
+  top: var(--overlay-top, 0px);
+  bottom: var(--overlay-bottom, 0px);
+  max-height: min(87dvh, calc(100dvh - var(--overlay-top, 0px) - var(--overlay-bottom, 0px) - 16px));
+}

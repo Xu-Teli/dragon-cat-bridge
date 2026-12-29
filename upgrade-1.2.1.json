@@ -1,0 +1,202 @@
+[
+  {
+    "key": "plugin/hooks.json",
+    "sha256": "6085B7C1210B4BA63BA2DF497C4CBD4073A1067D94299F43B4BA6FC6EFBD287C"
+  },
+  {
+    "key": "plugin/mcp_config.json",
+    "sha256": "CD00ABDD28FA6BD0A0A6CD4503A94D6BEE1199D371E694C903798488DF76AA8F"
+  },
+  {
+    "key": "plugin/plugin.json",
+    "sha256": "CA7599012FEEDEA690D82AC29A0886D36CDD43FDA17B7D692B9D3EF0DB7DA475"
+  },
+  {
+    "key": "plugin/panel/app.js",
+    "sha256": "DFB365FCE2DC1E705DE3D9D372C66961A4727DAA4CCC3F5804AE6BA8ADED6D93"
+  },
+  {
+    "key": "plugin/panel/index.html",
+    "sha256": "4CB928B20457A505EEB819725DF5C03E465CE34E993737FA662A3F16FFCC3D53"
+  },
+  {
+    "key": "plugin/panel/mark.svg",
+    "sha256": "6241FCF684287AC5FFEDE9D2011B9F50DA502745FE72098EE3B8D5348414311F"
+  },
+  {
+    "key": "plugin/panel/style.css",
+    "sha256": "734944531A98D1E52506F71D03B551DD59D334DC962AB2269B2759B80835B19C"
+  },
+  {
+    "key": "plugin/sidecars/courier/main.mjs",
+    "sha256": "9F9432EF3274FD80F1072E1161B30A3E00B8AC0E0F14247F0FED819719F8C8BF"
+  },
+  {
+    "key": "plugin/sidecars/courier/sidecar.json",
+    "sha256": "7115D1EA4A391568788E7EE577EC9E89A78D3CF1F7F8F6A1525B76ED61745078"
+  },
+  {
+    "key": "plugin/src/agent.mjs",
+    "sha256": "AA2437C97A91F14C345A990D47B5EC9DE0A93F0B7BCB95E2C898BC218546E14F"
+  },
+  {
+    "key": "plugin/src/api.mjs",
+    "sha256": "6E7986509ED6E360A29127E278BB7AA59DC357D917042BD0385C8227F35A94DA"
+  },
+  {
+    "key": "plugin/src/bind.mjs",
+    "sha256": "EE60E8DABB5B63C487326DE22A96FDCE61CC9294A4CE2A37B38194B85675ACC0"
+  },
+  {
+    "key": "plugin/src/build.txt",
+    "sha256": "9FB50D85FA9A7CF18E32E91F47B4F74D6C88B24AE6FAB18AE4C25FEAC407A2E7"
+  },
+  {
+    "key": "plugin/src/callback.mjs",
+    "sha256": "AF3020AA30266D21FE3A6BE557DC6DB7E6AB7999E3BCFDA872F96881061E0A56"
+  },
+  {
+    "key": "plugin/src/channel.mjs",
+    "sha256": "FEFF107F299ADADA28539F79ADC01D2629E88D408A6D7871FE7DEA5A2A9586D7"
+  },
+  {
+    "key": "plugin/src/cli.mjs",
+    "sha256": "6E253C4A7D1E55DF46AB1CC9DA7D02EEADB049BE88DC25C8FCCD9CC13F3B58E4"
+  },
+  {
+    "key": "plugin/src/codex.mjs",
+    "sha256": "5F93AC6EF078CDBD1DB10969CECDBB9B660ACCAC90341092F10E1B43876D256C"
+  },
+  {
+    "key": "plugin/src/courier.mjs",
+    "sha256": "9F2A818B58EC03225879B0715E064F688CBF79AB6736853BDD3772CA7BB3BC40"
+  },
+  {
+    "key": "plugin/src/desktop.mjs",
+    "sha256": "D40A6BB6D32D0D3349EE07FAC0E1B097556E83965E1821657A8E02D7BBC01DBE"
+  },
+  {
+    "key": "plugin/src/files.mjs",
+    "sha256": "E63528E65BF1B7F54B6D9B3B08223543AF4DF672A956F00370595BA1A67D3CE7"
+  },
+  {
+    "key": "plugin/src/group.mjs",
+    "sha256": "9EF4AAD0523A69ED01F74649612DCBFC8E322BCB897DCAD0E9E2F1BCFCAA6D78"
+  },
+  {
+    "key": "plugin/src/mcp.mjs",
+    "sha256": "779803246C3D9E3A9FD3CFA1C2D9BA0EB5D74BBFA25BC549A1D719A41843206E"
+  },
+  {
+    "key": "plugin/src/models.mjs",
+    "sha256": "E258CFD53C989851602D53966D0E268EBF66672B19196B0298F19495458E0152"
+  },
+  {
+    "key": "plugin/src/observe.mjs",
+    "sha256": "39BD900EF80BC5ED791ECDB44AA5C10E8C1F6B8A317FCBC441DA38C5B942544F"
+  },
+  {
+    "key": "plugin/src/panel-data.mjs",
+    "sha256": "14763BE77BD102266CC355F198C367A8CCF438C22AA41687F35DD469658BCFEA"
+  },
+  {
+    "key": "plugin/src/panel-host.mjs",
+    "sha256": "F1658F0A22222567183BC4C622750EFAA41F6A67864ECFB19B48D8FDD4BBDC48"
+  },
+  {
+    "key": "plugin/src/portraits.mjs",
+    "sha256": "BC2229560FF6679AA11256DCC8C69C1EA4602431C9DCE580EECB0F701239769A"
+  },
+  {
+    "key": "plugin/src/stop.mjs",
+    "sha256": "168BD0F0C117F7F605C4490D1DE88AFE883F981252C5141BA046D4B0BD38005E"
+  },
+  {
+    "key": "plugin/src/store.mjs",
+    "sha256": "89D39ECAFD63E4855081A4053980844DA937396EABB8F7784803F20CDFC5C8BF"
+  },
+  {
+    "key": "plugin/src/thread-source.mjs",
+    "sha256": "14BFDAC1F5D04E759808D826590F704A5F3C2FCD969B4BFFDD5F8BD2C50BDABF"
+  },
+  {
+    "key": "plugin/vendor/ws/browser.js",
+    "sha256": "010DA44ADDEA1D88B2B732540C3F1FD0CBCB28926B96623D4C64222E0EAD2D0E"
+  },
+  {
+    "key": "plugin/vendor/ws/index.js",
+    "sha256": "924564D5BE26D59B9682C4263F68320E48DDE7240BD2D1AD17EC305537429DD2"
+  },
+  {
+    "key": "plugin/vendor/ws/LICENSE",
+    "sha256": "2B29DCFE0D6471F7E8C92C5FB38C9F93EDEE10330937055440192F1832B1ECEF"
+  },
+  {
+    "key": "plugin/vendor/ws/package.json",
+    "sha256": "70FB17FD7402375EAE4ABAD2807C0FDE68F00F63B94B73597D5CB41B23CCA9CF"
+  },
+  {
+    "key": "plugin/vendor/ws/wrapper.mjs",
+    "sha256": "FE154662301FD558F935F9C217FCCBE7A7DAC02FF39E648A000589403FF27C7F"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/buffer-util.js",
+    "sha256": "623DC330F5B5893CE08D37A373A8C2009FA8BB287DED91FDD64E435457E0FCCA"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/constants.js",
+    "sha256": "391E823142B8B370E55A2FD32B022DEAF03B8415C56000009674EBC86A0B4F86"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/event-target.js",
+    "sha256": "C45D3C6E12D170C860C0C3F1A050AA0F864D9806632B609A1E607D675ABA128C"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/extension.js",
+    "sha256": "852564F0F6B460287043803EAE732666FB5610F676874354FC89F06AA4E986ED"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/limiter.js",
+    "sha256": "E0469D4B83F6BA764B15F80E1766B75C136FBFF68F048F4C050F0B1C7F065F69"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/permessage-deflate.js",
+    "sha256": "D7B2ABDE7973BE67CA057681DDB8D38031478814906241583B8CC6EC1CC16EC0"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/receiver.js",
+    "sha256": "477318E068F686775D8203BBDC77FB9A5E378CC7F94A9BEFC07360797342D477"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/sender.js",
+    "sha256": "B343E24310AEB924E713767FB7CD445BCCF4F3CC3504CEB2C56CE76B89C1CF45"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/stream.js",
+    "sha256": "A56FCB6E2B152097EE820B6F5410B1F71E59819B45D08D9F8BDA588FE39070EC"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/subprotocol.js",
+    "sha256": "BE3F6323D6F549568577DCBA9004C1479D95C65A7ABB0FE0C582875B9FAC0B7C"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/validation.js",
+    "sha256": "CCF4C146401E00FA0E5D46EDEDF256E53A2B5ACE832880933566F9A26D22E62E"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/websocket-server.js",
+    "sha256": "831D11E8B717C2F0729246A44E735CCF6645BBFF08804F1E0698F1CA2D78E248"
+  },
+  {
+    "key": "plugin/vendor/ws/lib/websocket.js",
+    "sha256": "80BE452383AAB2073F632ABF3825F61454E458FC6487B05D770EE15BB0FF5A23"
+  },
+  {
+    "key": "codex-skill/SKILL.md",
+    "sha256": "068F60F14CD8B25709E2BDB81F21A4D133F1A499C0FB4A6C39A44D54E50F4734"
+  },
+  {
+    "key": "codex-skill/agents/openai.yaml",
+    "sha256": "6C013ED58A5EE094869858BEA8023B8612F2640DA9D74B8026259A13F7018D2F"
+  }
+]

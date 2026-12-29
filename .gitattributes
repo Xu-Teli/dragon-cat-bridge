@@ -1,0 +1,12 @@
+# Keep byte-for-byte install checks stable on Windows and the release builder.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+plugin/vendor/** linguist-vendored
+desktop/plugins/gpt-gemini-room/assets/** linguist-generated
+desktop-*.json linguist-generated
+upgrade-*.json linguist-generated
+.github/ export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>离线体验 · GPT × Gemini 协作群</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        color: #20232a;
+        background: #eff2f7;
+        font:
+          14px/1.55 system-ui,
+          'Microsoft YaHei',
+          sans-serif;
+        --paper: #fff;
+        --edge: #dde1e8;
+        --soft: #f2f4f7;
+        --accent: #3952b5;
+      }
+      body.dark {
+        color-scheme: dark;
+        color: #f2f3f6;
+        background: #111317;
+        --paper: #202329;
+        --edge: #353943;
+        --soft: #30343c;
+        --accent: #bbc4ff;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--edge);
+      }
+      b {
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      span {
+        flex: 1;
+        min-width: 180px;
+        font-size: 13px;
+      }
+      button {
+        font: inherit;
+        line-height: 1;
+        border: 1px solid var(--edge);
+        color: inherit;
+        background: var(--soft);
+        border-radius: 8px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        color: var(--accent);
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        min-height: 0;
+        margin: auto;
+        border: 0;
+        background: var(--paper);
+      }
+      body.narrow iframe {
+        max-width: 460px;
+        box-shadow: 0 8px 30px #0001;
+      }
+      @media (max-width: 580px) {
+        #width {
+          display: none;
+        }
+        header {
+          padding: 8px 12px;
+        }
+        span {
+          order: 3;
+          flex-basis: 100%;
+        }
+        b {
+          margin-right: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>离线演示</b>
+      <span>虚构会话 · 可搜索、切换会话和预览附件。无法发送消息或更改设置。</span>
+      <button id="width" type="button">窄栏</button>
+      <button id="theme" type="button">深色</button>
+    </header>
+    <iframe title="协作群示例" sandbox="allow-scripts allow-downloads"></iframe>
+    <script>
+      // This static host speaks only the read-only subset needed by the real desktop view.
+      // It has no bridge, no persistent storage, no model and no network transport.
+      const frame = document.querySelector('iframe');
+      const theme = document.getElementById('theme');
+      const widthButton = document.getElementById('width');
+      const post = (value) => frame.contentWindow.postMessage({ jsonrpc: '2.0', ...value }, '*');
+      const context = () => ({
+        theme: document.body.classList.contains('dark') ? 'dark' : 'light',
+        platform: 'desktop',
+      });
+      function paint(dark) {
+        document.body.classList.toggle('dark', dark);
+        theme.textContent = dark ? '浅色' : '深色';
+        post({ method: 'ui/notifications/host-context-changed', params: context() });
+      }
+      theme.onclick = () => paint(context().theme !== 'dark');
+      widthButton.onclick = () => {
+        widthButton.textContent = document.body.classList.toggle('narrow') ? '宽屏' : '窄栏';
+      };
+      paint(matchMedia('(prefers-color-scheme: dark)').matches);
+
+      const bytes = new Map();
+      async function exampleFile(id, name, text) {
+        const data = new TextEncoder().encode(text);
+        bytes.set(id, data);
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+        const sha256 = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('');
+        return { id, name, size: data.length, mime: 'text/plain', sha256 };
+      }
+      const room = (id, title, model, extra = {}) => ({
+        id,
+        title,
+        model,
+        modelStatus: 'matched',
+        active: true,
+        closed: false,
+        idle: true,
+        state: 'idle',
+        default: id === 'walk',
+        geminiUrgent: false,
+        receipts: [],
+        pending: 0,
+        ...extra,
+      });
+      const rooms = [
+        room('walk', '城市漫步 · 报名统计', 'flash'),
+        room('launch', '报名页 · 上线检查', 'pro', { geminiUrgent: true }),
+        room('draft', '路线讨论', 'flash', { active: false, closed: true, state: 'closed' }),
+      ];
+      const start = new Date(2026, 8, 7, 10, 12).getTime();
+      function message(seq, who, to, body, extra = {}) {
+        return {
+          seq,
+          ts: start + seq * 60000,
+          who,
+          to,
+          body,
+          mentions: to,
+          kind: 'chat',
+          files: [],
+          delivery: who === 'antigravity' ? 'recorded' : who === 'codex' ? 'posted' : 'accepted',
+          ...extra,
+        };
+      }
+      async function fixtures() {
+        const table = await exampleFile(
+          'table',
+          '周末报名.csv',
+          '日期,上周,本周\n周六,110,128\n周日,90,96\n',
+        );
+        const totals = await exampleFile(
+          'totals',
+          '按周汇总.json',
+          JSON.stringify({ 上周: 200, 本周: 224, 增加: 24 }, null, 2),
+        );
+        return {
+          walk: [
+            message(
+              1,
+              'human',
+              ['codex', 'antigravity'],
+              '@GPT @Gemini 这周末有多少人报名城市漫步？和上周比呢？',
+              { files: [table] },
+            ),
+            message(
+              2,
+              'antigravity',
+              ['human', 'codex'],
+              '@GPT 周六 128 人，周日 96 人，合计 224 人。两周的数据都整理好了。',
+              { files: [totals], mentions: ['codex'], kind: 'result' },
+            ),
+            message(
+              3,
+              'codex',
+              ['human'],
+              '@用户 我核对了原表。上周 200 人，本周 **224 人**，多了 **24 人**，增幅是 **12%**。',
+              { reply: 2 },
+            ),
+          ],
+          launch: [
+            message(4, 'codex', ['antigravity'], '@Gemini 请检查报名表，尤其是手机上的日期选择。', {
+              delivery: 'accepted',
+            }),
+            message(5, 'antigravity', ['codex'], '@GPT 选中周日后，确认页显示的是周六。建议先暂停上线。', {
+              reply: 4,
+              kind: 'blocked',
+              urgent: true,
+              alert: 'confirmed',
+            }),
+            message(6, 'codex', ['human'], '@用户 已复现日期偏移。我会先修复并补上跨时区测试，再请你确认。', {
+              reply: 5,
+            }),
+          ],
+          draft: [
+            message(7, 'human', ['antigravity'], '@Gemini 哪条路线更适合傍晚出发？'),
+            message(8, 'antigravity', ['human'], '@用户 建议从河岸步道出发，在老街结束。全程约 3 公里。', {
+              reply: 7,
+              kind: 'result',
+            }),
+          ],
+        };
+      }
+      const samples = fixtures();
+      function chunk(data = new Uint8Array()) {
+        return { size: data.length, next: null, bytes: btoa(String.fromCharCode(...data)) };
+      }
+      async function view({ op, payload }) {
+        if (op === 'portrait') return chunk();
+        if (op === 'file' && bytes.has(payload.file)) return chunk(bytes.get(payload.file));
+        if (op !== 'snapshot') throw Error('这是离线演示，无法投递或保存。');
+        const data = await samples;
+        const current = Object.hasOwn(data, payload.room) ? payload.room : 'walk';
+        if (current === payload.revision) return { unchanged: true, revision: current };
+        return {
+          current,
+          rooms,
+          online: true,
+          sync: { enabled: false, state: 'off' },
+          events: data[current],
+          info: [],
+          more: false,
+          revision: current,
+        };
+      }
+      const result = (roomValue) => ({ content: [], _meta: { roomValue } });
+      const entry = () => result({ session: '0'.repeat(64) });
+      addEventListener('message', async (event) => {
+        if (event.source !== frame.contentWindow || event.data?.jsonrpc !== '2.0') return;
+        const { id, method, params } = event.data;
+        if (method === 'ui/initialize') {
+          post({
+            id,
+            result: {
+              protocolVersion: params.protocolVersion,
+              hostContext: context(),
+              hostInfo: { name: 'Offline preview' },
+              hostCapabilities: { serverTools: {} },
+            },
+          });
+        } else if (method === 'ui/notifications/initialized') {
+          post({ method: 'ui/notifications/tool-result', params: entry() });
+        } else if (method === 'tools/call') {
+          try {
+            if (params.name === 'group_home') return post({ id, result: entry() });
+            if (params.name !== 'group_view') throw Error();
+            post({ id, result: result(await view(params.arguments)) });
+          } catch {
+            post({
+              id,
+              result: {
+                isError: true,
+                _meta: { status: 400, roomError: '离线演示仅供浏览，不会投递消息或保存设置。' },
+              },
+            });
+          }
+        }
+      });
+      frame.src = '../desktop/plugins/gpt-gemini-room/assets/room.html';
+    </script>
+  </body>
+</html>

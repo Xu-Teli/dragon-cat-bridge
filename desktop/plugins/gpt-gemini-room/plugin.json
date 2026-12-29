@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gpt-gemini-room",
+  "version": "1.3.1",
+  "description": "在本机查看已绑定的 GPT × Gemini 协作群，点名成员、引用回复和收发附件。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Dragon Cat Bridge",
+        "shortDescription": "查看群消息、点名与文件",
+        "longDescription": "从桌面侧栏或对话面板打开已绑定的本地协作群。沿用现有聊天记录和点名同步设置，按会话管理 Gemini 的紧急提醒。完整功能需要本机协作桥 1.3。",
+        "category": "Communication",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "打开我的 GPT 和 Gemini 协作群。"
+        ],
+        "logo": "./assets/mark.svg",
+        "logoDark": "./assets/mark-dark.svg",
+        "composerIcon": "./assets/mark.svg",
+        "composerIconDark": "./assets/mark-dark.svg"
+      }
+    }
+  }
+}

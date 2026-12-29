@@ -1,0 +1,11 @@
+{
+  "dragon-cat-bridge": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node --disable-warning=ExperimentalWarning \"src/stop.mjs\"",
+        "timeout": 4
+      }
+    ]
+  }
+}

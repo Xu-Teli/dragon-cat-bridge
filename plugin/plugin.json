@@ -1,0 +1,9 @@
+{
+  "name": "dragon-cat-bridge",
+  "displayName": "Dragon Cat Bridge",
+  "version": "1.3.1",
+  "description": "Codex 与 Antigravity 本机协作。实时群聊仅监听本机回环地址，按线程授权访问。",
+  "suggestedPrompts": [
+    "在已配对的协作群中，使用 dc_reply 向 GPT 汇报进展、提问或交付文件。"
+  ]
+}

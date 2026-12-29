@@ -1,0 +1,10 @@
+{
+  "command": "node",
+  "args": [
+    "--disable-warning=ExperimentalWarning",
+    "main.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "Dragon Cat Bridge · 本机通信",
+  "description": "使用本机 agentapi 发送已授权的消息并为配对会话提供群聊页面。"
+}

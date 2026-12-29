@@ -1,0 +1,41 @@
+name: Bug report · 报告问题
+description: Report a problem with installation, the room or message delivery. 请使用虚构数据。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please omit private paths, identifiers, credentials, invite URLs, chat history, attachments and raw logs.
+        请勿粘贴原始日志、真实对话或带有个人信息的截图。隐私或安全问题请用 [私密报告](https://github.com/Xu-Teli/dragon-cat-bridge/security/advisories/new)。
+  - type: input
+    id: versions
+    attributes:
+      label: Versions · 版本
+      description: Windows, Node.js, Codex CLI, Antigravity, Dragon Cat Bridge
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected component · 位置
+      options:
+        - Install or upgrade · 安装与升级
+        - Desktop app · 桌面插件
+        - Web panel · 本机网页
+        - Delivery or reminder · 投递或提醒
+        - Offline preview · 离线演示
+        - Other · 其他
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce · 复现步骤
+      description: Use a minimal fictional example. 请提供最小的虚构示例。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual behavior · 预期与实际表现
+    validations:
+      required: true

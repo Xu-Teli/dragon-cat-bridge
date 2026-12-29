@@ -1,0 +1,30 @@
+[
+  {
+    "key": "desktop/.agents/plugins/marketplace.json",
+    "sha256": "E573D1EC2C774D534F3F14C28FBC982B871CBFD5C4F0A37BA9E94F30471410DB"
+  },
+  {
+    "key": "desktop/plugins/gpt-gemini-room/mcp.json",
+    "sha256": "4F0E2210BF5E5A7A03DD78B5CBBB33577974DB0ADAB5F65669AB3530CA6A31AC"
+  },
+  {
+    "key": "desktop/plugins/gpt-gemini-room/plugin.json",
+    "sha256": "0176EB1D832890D8265501EFECEDBA53E3C433B31217EA30B64F6FD8991F0E40"
+  },
+  {
+    "key": "desktop/plugins/gpt-gemini-room/server.mjs",
+    "sha256": "042DAC8305120C891E6F173CF990A366F962FDCA683CF10CAE204A20F1D7F8A2"
+  },
+  {
+    "key": "desktop/plugins/gpt-gemini-room/assets/mark-dark.svg",
+    "sha256": "01C5A210A813CF2CBD6C782B6A33A7B2BE7E82A7CD4E032A0A0A5B3CD7BE747E"
+  },
+  {
+    "key": "desktop/plugins/gpt-gemini-room/assets/mark.svg",
+    "sha256": "E6B9221ADA0E5AB4367865E2E9B058B4E9A030BA07C4D75C6A6A150BB79C3CBF"
+  },
+  {
+    "key": "desktop/plugins/gpt-gemini-room/assets/room.html",
+    "sha256": "01E96A07FE256BC22EAF63DEFA9648A5E72FBA3A65DD622DD87336032A9B8921"
+  }
+]
